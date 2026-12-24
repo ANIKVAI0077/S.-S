@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>একটা ছোট্ট সারপ্রাইজ 🌹</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,'Noto Sans Bengali',sans-serif;color:#54233b;background:radial-gradient(circle at top,#fff0f5,#ffe0eb 55%,#ffd0df);display:grid;place-items:center;padding:20px;overflow-x:hidden}.card{width:min(100%,460px);background:#ffffffdf;border:1px solid #fff;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 60px #9b315326;position:relative;z-index:1}h1{font-size:clamp(25px,6vw,34px);margin:5px 0 8px}.sub{color:#87556b;line-height:1.7;margin:0 0 20px}.rose{font-size:72px;animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}.heart{position:absolute;bottom:-40px;animation:rise 8s linear infinite;opacity:.6}@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}button{border:0;border-radius:999px;padding:13px 20px;font-size:16px;font-weight:700;background:#d83d70;color:white;cursor:pointer;margin:5px;box-shadow:0 7px 18px #d83d7033}button.secondary{background:#f7dce6;color:#7e2e4e;box-shadow:none}button:disabled{opacity:.5;cursor:not-allowed}video,img{width:100%;max-height:300px;object-fit:cover;border-radius:18px;background:#f8e6ed;margin-top:14px}#cameraArea,#photoArea,#sendArea{display:none}.note{font-size:13px;color:#8b6676;line-height:1.6;margin-top:14px}.status{min-height:24px;font-size:14px;color:#8b3155;margin-top:10px}.tiny{font-size:12px;color:#987787}.actions{margin-top:12px}
+</style></head>
+<body><div class="hearts" id="hearts"></div><main class="card">
+<div class="rose">🌹</div><h1>তোমার জন্য ছোট্ট সারপ্রাইজ!</h1><p class="sub">একটু মিষ্টি চমক আছে… প্রস্তুত তো? 💗</p>
+<div id="intro"><button id="startBtn">সারপ্রাইজ দেখো ✨</button><p class="note">পরের ধাপে ক্যামেরা চালু করতে চাইলে অনুমতি দিতে পারো। ক্যামেরা চালু হলে লাইভ প্রিভিউ দেখা যাবে।</p></div>
+<div id="cameraArea"><h3>ক্যামেরায় নিজেকে দেখো 😊</h3><video id="video" autoplay playsinline muted></video><div class="actions"><button id="captureBtn">আমার ছবি তুলুন 📸</button><button class="secondary" id="stopBtn">ক্যামেরা বন্ধ</button></div></div>
+<div id="photoArea"><h3>ছবিটা কেমন হয়েছে? 💕</h3><img id="photo" alt="তোলা ছবি"><div class="actions"><button id="retakeBtn" class="secondary">আবার তুলুন</button><button id="agreeBtn">হ্যাঁ, Telegram-এ পাঠান</button></div><p class="tiny">পাঠানোর আগে ছবিটি দেখে নিজে সম্মতি দিন।</p></div>
+<div id="sendArea"><p class="sub">ছবিটি পাঠানোর অনুরোধ করা হয়েছে। 🌷</p></div><div class="status" id="status" aria-live="polite"></div>
+</main><script>
+const $=id=>document.getElementById(id);let stream=null,blob=null;
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='heart';s.textContent=['💗','💕','🌸'][i%3];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*8)+'s';s.style.fontSize=(14+Math.random()*18)+'px';$('hearts').appendChild(s)}
+async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('video').srcObject=stream;$('intro').style.display='none';$('cameraArea').style.display='block';$('status').textContent='ক্যামেরা চালু হয়েছে। ছবি তুলতে চাইলে বাটনে চাপ দাও।'}catch(e){$('status').textContent='ক্যামেরা চালু করা যায়নি। ব্রাউজারের অনুমতি ও HTTPS সংযোগ পরীক্ষা করো।'}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+$('startBtn').onclick=startCamera;
+$('captureBtn').onclick=()=>{const v=$('video'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{blob=b;$('photo').src=URL.createObjectURL(b);$('cameraArea').style.display='none';$('photoArea').style.display='block';stopCamera();$('status').textContent='ছবিটি দেখে সিদ্ধান্ত নাও।'} ,'image/jpeg',.9)};
+$('stopBtn').onclick=()=>{stopCamera();$('cameraArea').style.display='none';$('intro').style.display='block';$('status').textContent='ক্যামেরা বন্ধ করা হয়েছে।'};
+$('retakeBtn').onclick=()=>{$('photoArea').style.display='none';startCamera()};
+$('agreeBtn').onclick=async()=>{if(!blob)return;$('agreeBtn').disabled=true;$('status').textContent='ছবি পাঠানো হচ্ছে…';try{const fd=new FormData();fd.append('photo',blob,'surprise.jpg');const r=await fetch('/send-photo',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw new Error(data.error||'পাঠানো যায়নি');$('photoArea').style.display='none';$('sendArea').style.display='block';$('status').textContent='ছবিটি Telegram-এ পাঠানো হয়েছে। ধন্যবাদ!';}catch(e){$('status').textContent=e.message;$('agreeBtn').disabled=false}};
+window.addEventListener('pagehide',stopCamera);
+</script></body></html>
