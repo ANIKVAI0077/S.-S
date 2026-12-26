@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="ANIK MIA - official personal profile and social links.">
+  <title>ANIK MIA | Official Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy:#101827; --navy2:#17243a; --ink:#182235; --muted:#6d7788;
+      --paper:#f4f6fa; --white:#fff; --line:#e7ebf1;
+      --fb:#1877f2; --wa:#25d366; --tt:#111; --ig1:#833ab4; --ig2:#fd1d1d; --ig3:#fcb045;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:30px 16px 42px;font-family:Manrope,"DM Sans",Arial,sans-serif;color:var(--ink);
+      background:radial-gradient(circle at 10% 0%,#dce7f5 0,transparent 30%),linear-gradient(145deg,#eef2f7,#f8f9fb 55%,#e9edf4)}
+    .page{width:100%;max-width:510px;margin:0 auto}
+    .card{overflow:hidden;background:var(--white);border:1px solid rgba(20,34,55,.08);border-radius:28px;box-shadow:0 24px 70px rgba(22,38,61,.13)}
+    .hero{position:relative;padding:34px 26px 30px;text-align:center;color:#fff;background:
+      radial-gradient(circle at 80% 15%,rgba(92,139,202,.28),transparent 35%),
+      linear-gradient(135deg,var(--navy),var(--navy2))}
+    .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#1877f2,#25d366,#fd1d1d,#fcb045)}
+    .portrait-wrap{width:148px;height:148px;margin:0 auto 19px;padding:5px;border-radius:50%;background:linear-gradient(135deg,#fff,#8fa6c8);box-shadow:0 9px 30px rgba(0,0,0,.3)}
+    .portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;border:4px solid #fff;border-radius:50%;background:#d8dde5}
+    h1{margin:0;font-size:31px;line-height:1.2;letter-spacing:2px;font-weight:800}
+    .tag{margin:9px 0 0;color:#c4d0e1;font-size:10px;letter-spacing:3px;font-weight:800}
+    .intro{margin:15px auto 0;max-width:330px;color:#e1e7f0;font-size:12px;line-height:1.7}
+    .content{padding:25px 22px 24px}
+    .section-label{margin:0 0 13px;color:#8791a2;font-size:10px;font-weight:800;letter-spacing:2px}
+    .socials{display:grid;gap:11px}
+    .social{display:flex;align-items:center;gap:13px;min-height:69px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:#fff;transition:.18s ease}
+    .social:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(25,42,67,.09);border-color:#d2d9e4}
+    .brand-icon{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:13px;color:#fff}
+    .brand-icon svg{width:22px;height:22px;fill:currentColor}
+    .facebook .brand-icon{background:var(--fb)}
+    .tiktok .brand-icon{background:#111;box-shadow:inset -3px 0 #25f4ee,inset 3px 0 #fe2c55}
+    .instagram .brand-icon{background:linear-gradient(135deg,var(--ig1),var(--ig2),var(--ig3))}
+    .whatsapp .brand-icon{background:var(--wa);color:#073d20}
+    .social-copy{flex:1;min-width:0}
+    .social-name{display:block;font-size:13px;font-weight:800}
+    .social-id{display:block;margin-top:4px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+    .open{color:#9aa3b1;font-size:22px}
+    .call{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:17px 16px;border-radius:16px;background:#f0f4f9;border:1px solid #e5ebf3}
+    .call-label{display:block;color:#788397;font-size:9px;font-weight:800;letter-spacing:1.7px}
+    .call-number{display:block;margin-top:5px;color:var(--ink);font-size:18px;font-weight:800;letter-spacing:.6px;text-decoration:none}
+    .call-btn{padding:10px 15px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+    .qr{margin-top:22px;padding:19px 14px 17px;border:1px solid var(--line);border-radius:18px;text-align:center;background:#fbfcfe}
+    .qr h2{margin:0;font-size:12px;letter-spacing:1.8px}
+    .qr p{margin:7px 0 14px;color:var(--muted);font-size:10px;line-height:1.6}
+    #qrcode{width:156px;height:156px;margin:0 auto;padding:8px;display:grid;place-items:center;border-radius:12px;background:#fff;border:1px solid #edf0f4}
+    #qrcode img,#qrcode canvas{max-width:140px;max-height:140px}
+    .copy{margin-top:13px;padding:10px 17px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:800 10px Manrope,Arial;letter-spacing:1px;cursor:pointer}
+    #notice{min-height:15px;margin-top:8px;color:#687487;font-size:10px}
+    footer{padding:0 20px 24px;text-align:center;color:#8b95a5;font-size:9px;font-weight:800;letter-spacing:2.5px}
+    @media(max-width:390px){body{padding:14px 10px}.hero{padding:28px 18px}.content{padding:20px 14px}.portrait-wrap{width:132px;height:132px}h1{font-size:27px}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <article class="card">
+    <header class="hero">
+      <div class="portrait-wrap"><img class="portrait" src="assets/profile.jpg" alt="ANIK MIA profile photo"></div>
+      <h1>ANIK MIA</h1>
+      <p class="tag">PERSONAL DIGITAL PROFILE</p>
+      <p class="intro">Connect with me through my social profiles or contact me directly.</p>
+    </header>
+
+    <section class="content">
+      <p class="section-label">SOCIAL MEDIA & CONTACT</p>
+      <nav class="socials" aria-label="Social profiles">
+        <a class="social facebook" href="https://www.facebook.com/share/1EFE1qmHwk/" target="_blank" rel="noopener noreferrer">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg></span>
+          <span class="social-copy"><span class="social-name">Facebook</span><span class="social-id">MD ANIK HASSAN</span></span><span class="open">›</span>
+        </a>
+        <a class="social tiktok" href="https://www.tiktok.com/@mdanikmia023?_r=1&amp;_t=ZS-9CY4TRgSJ4m" target="_blank" rel="noopener noreferrer">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.5v8.1a6.1 6.1 0 1 1-5.3-6.1v3.2a2.9 2.9 0 1 0 2.1 2.8V2.5h3.2c.2 2 1.8 3.7 4.2 3.9v.8z"/></svg></span>
+          <span class="social-copy"><span class="social-name">TikTok</span><span class="social-id">@mdanikmia023</span></span><span class="open">›</span>
+        </a>
+        <a class="social instagram" href="https://www.instagram.com/md_anikmia?knvt=Z3U5bzI3MjdiaHFq" target="_blank" rel="noopener noreferrer">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></span>
+          <span class="social-copy"><span class="social-name">Instagram</span><span class="social-id">@md_anikmia</span></span><span class="open">›</span>
+        </a>
+        <a class="social whatsapp" href="https://wa.me/8801759935473" target="_blank" rel="noopener noreferrer">
+          <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5zM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg></span>
+          <span class="social-copy"><span class="social-name">WhatsApp</span><span class="social-id">Message me directly</span></span><span class="open">›</span>
+        </a>
+      </nav>
+
+      <div class="call">
+        <div><span class="call-label">PHONE NUMBER</span><a class="call-number" href="tel:+8801759935473">01759935473</a></div>
+        <a class="call-btn" href="tel:+8801759935473">CALL NOW</a>
+      </div>
+
+      <section class="qr">
+        <h2>SCAN MY PROFILE</h2>
+        <p>Scan to open this profile and access all my links.</p>
+        <div id="qrcode" aria-label="QR code for this profile"></div>
+        <button class="copy" id="copyLink" type="button">COPY PROFILE LINK</button>
+        <div id="notice" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer>THANK YOU FOR VISITING</footer>
+  </article>
+</main>
+<script>
+(function(){
+  const url = location.href.split("#")[0];
+  const box = document.getElementById("qrcode");
+  const notice = document.getElementById("notice");
+  if (window.QRCode && /^https?:$/.test(location.protocol)) {
+    new QRCode(box,{text:url,width:140,height:140,colorDark:"#101827",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+  } else {
+    box.textContent="QR";
+    notice.textContent="Publish this page online to create a scannable public QR code.";
+  }
+  document.getElementById("copyLink").addEventListener("click",async()=>{
+    try { await navigator.clipboard.writeText(url); notice.textContent="Profile link copied successfully."; }
+    catch(e) { notice.textContent="Copy unavailable. Copy the website address from your browser."; }
+  });
+})();
+</script>
+</body>
+</html>
